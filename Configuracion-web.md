@@ -15,11 +15,11 @@
     </servlet-mapping>
 ```
 ###    Editar  el archivo weblogic.xml  
-
+En la etiqueta context-root debera ir el nombre de la url de la aplicación
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <weblogic-web-app xmlns="http://xmlns.oracle.com/weblogic/weblogic-web-app"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:schemaLocation="http://xmlns.oracle.com/weblogic/weblogic-web-app http://xmlns.oracle.com/weblogic/weblogic-web-app/1.0/weblogic-web-app.xsd">
-    <context-root>/Apego-web</context-root>
+    <context-root>/curso-webHHR</context-root>
     <library-ref>
         <library-name>jsf</library-name>
         <specification-version>2.0</specification-version>
@@ -37,13 +37,13 @@
 </weblogic-web-app>
 ```
 
-Dependecias pom.xml 
+### Dependecias pom.xml 
 ```
- 
-        <dependency>
+   <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <scope>test</scope>
+            <version>4.12</version>
         </dependency>
         <dependency>
             <groupId>javax.mail</groupId>
@@ -57,18 +57,32 @@ Dependecias pom.xml
             <version>1.9</version>
             <scope>provided</scope>
         </dependency>
+        
         <dependency>
             <groupId>javax.ws.rs</groupId>
             <artifactId>jsr311-api</artifactId>
             <scope>provided</scope>
+            <version>1.1</version>
         </dependency>
       
         <dependency>
             <groupId>javax</groupId>
             <artifactId>javaee-api</artifactId>
             <scope>provided</scope>
+            <version>6.0</version>
         </dependency>
-
+   .....
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>2.0.2</version>
+        <configuration>
+          <source>1.7</source>
+          <target>1.7</target>
+        </configuration>
+      </plugin>
+    </plugins>
 
 ```
 
