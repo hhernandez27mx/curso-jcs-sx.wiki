@@ -5,12 +5,7 @@ En la etiqueta context-root debera ir el nombre de la url de la aplicación
 <?xml version="1.0" encoding="UTF-8"?>
 <weblogic-web-app xmlns="http://xmlns.oracle.com/weblogic/weblogic-web-app"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:schemaLocation="http://xmlns.oracle.com/weblogic/weblogic-web-app http://xmlns.oracle.com/weblogic/weblogic-web-app/1.0/weblogic-web-app.xsd">
     <context-root>/curso-webHHR</context-root>
-    <library-ref>
-        <library-name>jsf</library-name>
-        <specification-version>2.0</specification-version>
-        <implementation-version>1.0.0.0_2-0-2</implementation-version>
-        <exact-match>false</exact-match>
-    </library-ref>
+   
     <library-ref>
         <library-name>jax-rs</library-name>
         <specification-version>1.1</specification-version>
@@ -18,7 +13,6 @@ En la etiqueta context-root debera ir el nombre de la url de la aplicación
         <exact-match>false</exact-match>
     </library-ref>
   
-    
 </weblogic-web-app>
 ```
 
@@ -72,20 +66,14 @@ En la etiqueta context-root debera ir el nombre de la url de la aplicación
 ```
 
 ## Configuración para servicios REST 
-crear una clase en el proyecto web con un metodo llamado  , en la clase se debe de agregar la anotación. @ApplicationPath("/rest")
+crear una clase en el proyecto web con un metodo llamado  , en la clase se debe de agregar la anotación. **@ApplicationPath("/rest")**
 
 
 ```
  public Set<Class<?>> getClasses() {
         Set<Class<?>> s = new HashSet<Class<?>>();
 
-        s.add(MedicoRest.class);
-        s.add(PacienteRest.class);
-        s.add(Login.class);
-        s.add(MemberSaldosRest.class);
-        s.add(EjecutaCreaCitasRest.class);
-        s.add(VentaRest.class);
-
+        s.add(ClaseRest.class);
         return s;
     }
 ```
