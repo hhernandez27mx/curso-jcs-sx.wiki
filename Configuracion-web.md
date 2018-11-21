@@ -1,4 +1,4 @@
-##  Agregar en el archivo web.xml  
+### Agregar en el archivo web.xml
 ```
     <servlet>
         <display-name>Jersey Application</display-name>
@@ -14,7 +14,7 @@
         <url-pattern>/rest/*</url-pattern>
     </servlet-mapping>
 ```
-##   Editar  el archivo weblogic.xml  
+###    Editar  el archivo weblogic.xml  
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -36,5 +36,42 @@
     
 </weblogic-web-app>
 ```
+
+Dependecias pom.xml 
+```
+ 
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.mail</groupId>
+            <artifactId>mail</artifactId>
+            <version>1.4</version>
+        </dependency>
+       
+        <dependency>
+            <groupId>com.sun.jersey</groupId>
+            <artifactId>jersey-bundle</artifactId>
+            <version>1.9</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.ws.rs</groupId>
+            <artifactId>jsr311-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+      
+        <dependency>
+            <groupId>javax</groupId>
+            <artifactId>javaee-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+
+```
+
+  
 
 
