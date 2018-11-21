@@ -86,6 +86,5 @@ En la etiqueta context-root debera ir el nombre de la url de la aplicación
 
 ```
 
-  
-
-
+## Configuración para servicios REST 
+crear una 
