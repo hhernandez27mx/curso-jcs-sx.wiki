@@ -1,19 +1,4 @@
-### Agregar en el archivo web.xml
-```
-    <servlet>
-        <display-name>Jersey Application</display-name>
-        <servlet-name>JerseyApp</servlet-name>
-        <servlet-class>com.sun.jersey.spi.container.servlet.ServletContainer</servlet-class>
-        <init-param>
-            <param-name>javax.ws.rs.Application</param-name>
-            <param-value>farmacos.com.mx.services.ApplicationConfig</param-value>
-        </init-param>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>JerseyApp</servlet-name>
-        <url-pattern>/rest/*</url-pattern>
-    </servlet-mapping>
-```
+
 ###    Editar  el archivo weblogic.xml  
 En la etiqueta context-root debera ir el nombre de la url de la aplicación
 ```
@@ -87,4 +72,55 @@ En la etiqueta context-root debera ir el nombre de la url de la aplicación
 ```
 
 ## Configuración para servicios REST 
-crear una 
+crear una clase en el proyecto web con un metodo llamado  , en la clase se debe de agregar la anotación. @ApplicationPath("/rest")
+
+
+```
+ public Set<Class<?>> getClasses() {
+        Set<Class<?>> s = new HashSet<Class<?>>();
+
+        s.add(MedicoRest.class);
+        s.add(PacienteRest.class);
+        s.add(Login.class);
+        s.add(MemberSaldosRest.class);
+        s.add(EjecutaCreaCitasRest.class);
+        s.add(VentaRest.class);
+
+        return s;
+    }
+```
+### Agregar en el archivo web.xml
+
+```
+    <servlet>
+        <display-name>Jersey Application</display-name>
+        <servlet-name>JerseyApp</servlet-name>
+        <servlet-class>com.sun.jersey.spi.container.servlet.ServletContainer</servlet-class>
+        <init-param>
+            <param-name>javax.ws.rs.Application</param-name>
+            <param-value>farmacos.com.mx.services.ApplicationConfig</param-value>
+        </init-param>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>JerseyApp</servlet-name>
+        <url-pattern>/rest/*</url-pattern>
+    </servlet-mapping>
+```
+
+**Crear una nueva clase que publique un metodo**
+
+En este ejemplo solo sera un método que regresa 
+
+```
+@Path("/curso")
+public class CursoRest {
+    
+    @GET
+    @Path("/test")
+    public String testRest() {
+       
+        return "Test servicio Rest";
+    }
+
+}
+```
