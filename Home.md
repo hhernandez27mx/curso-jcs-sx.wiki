@@ -14,3 +14,5 @@
         <url-pattern>/rest/*</url-pattern>
     </servlet-mapping>
 
+##   Editar  el archivo weblogic.xml  
+
