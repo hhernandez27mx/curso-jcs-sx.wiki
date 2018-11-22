@@ -1,4 +1,4 @@
-# Configuración web 
+## Configuración web 
 ###    Editar  el archivo weblogic.xml  
 En la etiqueta context-root debera ir el nombre de la url de la aplicación
 ```
