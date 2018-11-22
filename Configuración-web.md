@@ -65,17 +65,23 @@ En la etiqueta context-root debera ir el nombre de la url de la aplicación
 
 ```
 
-## Configuración para servicios REST 
-crear una clase en el proyecto web con un metodo llamado  , en la clase se debe de agregar la anotación. **@ApplicationPath("/rest")**
+### Configuración para servicios REST 
+crear una clase en el proyecto web con un método llamado  , en la clase se debe de agregar la anotación. **@ApplicationPath("/rest")** y que herede  de la clase javax.ws.rs.core.Application
 
 
 ```
- public Set<Class<?>> getClasses() {
-        Set<Class<?>> s = new HashSet<Class<?>>();
+ public class ConfiguraRest extends Application {
 
-        s.add(ClaseRest.class);
+    @Override
+    public Set<Class<?>> getClasses() {
+
+        Set<Class<?>> s = new HashSet<>();
+        s.add(CursoRest.class);
         return s;
+
     }
+
+}
 ```
 ### Agregar en el archivo web.xml
 
